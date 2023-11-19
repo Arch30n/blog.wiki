@@ -1,3 +1,5 @@
+# Mounting media folders
+
 We will in the next three sections explain the most common methods for how files can be accessed from inside the LXC Container. Please follow along with the option that applies to your specific network setup.
 
 [Option 1: Mounting an SMB/CIFS share](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option1_Mounting_SMB-CIFS_Share)
