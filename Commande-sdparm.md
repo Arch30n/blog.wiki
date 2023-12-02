@@ -1,5 +1,6 @@
-In Linux:
+# Gestion du SMART BMS (Background Media Scans)
 ```
+In Linux:
 # view the current values for the background media settings
 sdparm /dev/sdb -p bc
 
