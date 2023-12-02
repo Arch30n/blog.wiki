@@ -1,4 +1,5 @@
 In Linux:
+```
 # view the current values for the background media settings
 sdparm /dev/sdb -p bc
 
@@ -19,3 +20,4 @@ sdparm /dev/sdb -p bc -s MIN_IDLE=2000
 # if a command is received during a background media scan - here, the drive must
 # stop the BMS within 500ms of receiving a read/write command from the host
 sdparm /dev/sdb -p bc -s MAX_SUSP=500
+```
