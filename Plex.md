@@ -3,18 +3,12 @@
 Login to Proxmox and select your Proxmox server in the left pane.
 Click on Shell in the middle pane.
 Enter the following command to start the Plex LXC install via the tteck script. Press Enter on Yes.
+```
 bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/ct/plex.sh)"
- 
+``` 
 4. Select Advanced.
-
- 
 5. Select 22.04 Jammy.
-
-
- 
 6. Change CONTAINER TYPE to Privileged.
-
- 
 7. Enter a complex password.
 8. Accept the container ID.
 9. Set the Hostname.
@@ -31,14 +25,11 @@ bash -c "$(wget -qLO - https://github.com/tteck/Proxmox/raw/main/ct/plex.sh)"
 20. Leave the MAC address blank.
 21. Leave the VLAN.
 22. Enable Root SSH access.
-
-
 23. Don’t enable verbose mode.
 24. Press enter on Yes, Create Plex LXC.
 25. Select your storage by using the arrow keys, then press space to select, and tab to OK.
 26. Again, select the storage you want to use.
 27. Wait for the OS to download and update. Make take a few minutes. DO NOT do ANYTHING in the Proxmox console during the install. Wait for the Plex should be reachable message. 
-
  
 Note: tteck’s Plex LXC installer downloads and installs a number of libraries needed for hardware GPU acceleration. So you might see other guides on the internet that manually install several packages. Those steps can be skipped with his Plex LXC script.
 # Mounting media folders
@@ -46,34 +37,42 @@ Note: tteck’s Plex LXC installer downloads and installs a number of libraries 
 We will in the next three sections explain the most common methods for how files can be accessed from inside the LXC Container. Please follow along with the option that applies to your specific network setup.
 
 [Option 1: Mounting an SMB/CIFS share](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option1_Mounting_SMB-CIFS_Share)
+
 [Option 2: Mounting an NFS Share](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option2_Mounting_NFS_Share)
+
 [Option 3: Mounting a directory on the Proxmox host](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option3_Mounting_Host_Directory)
-Option 1: Mounting an SMB/CIFS share
+
+### Option 1: Mounting an SMB/CIFS share
 The SMB/CIFS protocol provides support for cross-platform file sharing with Microsoft Windows, OS X, and other Unix systems.
 
 Installing cifs-utils
 Let’s return to the container’s console and install the [cifs-utils](https://packages.debian.org/stable/otherosfs/cifs-utils) package.
-
+```
 apt install cifs-utils -y
+```
 Plex in Proxmox LXC Container - Image 33
 
 Creating CIFS Credentials
 Once cifs-utils have been downloaded, create an empty text file and place it under /root/.cifs_credentials. We prefer [nano](https://www.nano-editor.org/), but use whichever text editor you are comfortable with.
 
+```
 nano /root/.cifs_credentials
+```
 Plex in Proxmox LXC Container - Image 34
 
 Inside the file, add your SMB/CIFS username=<username> on the first line and password=<password> on the second line.
 
 Tip: (Ctrl+o saves the file and Ctrl+x exits the editor.)
-
+```
 username=<username>
 password=<password>
+```
 Plex in Proxmox LXC Container - Image 35
 
 Optional: Increase security by adjusting the read/write permissions on the file to the current owner only.
-
+```
 chmod 600 /root/.cifs_credentials 
+```
 Plex in Proxmox LXC Container - Image 36
 
 Creating the Mount Directory
@@ -146,7 +145,7 @@ If you are using NFS shares instead, read on for [Option 2: Mounting an NFS Shar
 
 Caution: If you are continuing from [Option 1: Mounting an SMB/CIFS share](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option1_Mounting_SMB-CIFS_Share), please reset the container first and restart the tutorial from the [Configuration](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Configuration) section. Your mounted directory will otherwise be mapped twice with different protocols!
 
-Option 2: Mounting an NFS Share
+### Option 2: Mounting an NFS Share
 Network File System (NFS) is a distributed file system, which in comparison to SMB/CIFS, has better performance when medium-sized or small files are accessed.
 
 If your LXC Container is still running, please turn it off with the Shutdown button.
@@ -216,7 +215,7 @@ You can now jump to [Completing the Setup](https://www.geekbitzone.com/posts/202
 
 Caution: If you are continuing from [Option 2: Mounting an NFS Share](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Option2_Mounting_NFS_Share), please reset the container first and restart the tutorial from the [Configuration](https://www.geekbitzone.com/posts/2022/proxmox/plex-lxc/install-plex-in-proxmox-lxc/#Configuration) section. Your mounted directory will otherwise be mapped twice with different protocols!
 
-Option 3: Mounting a Directory on the Proxmox host
+### Option 3: Mounting a Directory on the Proxmox host
 The final option that we will discuss is how to mount an LXC container directory directly from within the Proxmox host.
 
 If your LXC Container is still running, please turn it off with the Shutdown button.
