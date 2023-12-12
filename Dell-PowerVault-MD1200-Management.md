@@ -1,4 +1,5 @@
 ### Serial debug connexion
+Pour se connecter au port debug de la PowerVault : 
 ```
 sudo cu -l /dev/ttyS0 -s 38400
 ```
