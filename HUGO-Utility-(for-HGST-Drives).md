@@ -32,18 +32,20 @@ Enable apt and dpkg:
 sudo chmod 0755 /usr/bin/apt* /usr/bin/dpkg
 ```
 
-Uninstall Hugo:
+Uninstall Hugo :
 ```
 sudo dpkg -r hugo
 ```
 
-Uninstall dependencies:
+Uninstall dependencies :
 ```
 sudo apt -y remove libncurses5 libncurses5-dev
 sudo apt autoremove
 ```
 
-Disable apt and dpkg:
+Disable apt and dpkg :
 ```
 sudo chmod 0644 /usr/bin/apt* /usr/bin/dpkg
 ```
+
+### Usage, convert 512 to 4K sectors
