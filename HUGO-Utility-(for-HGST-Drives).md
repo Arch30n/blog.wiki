@@ -49,6 +49,7 @@ sudo chmod 0644 /usr/bin/apt* /usr/bin/dpkg
 ```
 
 ### Usage, convert to 4K sectors and disable protection level to 0
+
 Format a single disk
 ```
 sudo hugo format --danger-zone --simple-progress -b 4096 -p 0 -g /dev/sdX
