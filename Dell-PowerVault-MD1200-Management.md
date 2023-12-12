@@ -17,3 +17,23 @@ stty -F /dev/ttyS0 speed 38400 ixon ixoff -parenb raw
 # Envoi de la commande set_speed sur le port ttyS0
 echo -ne "set_speed 15\n\r" > /dev/ttyS0
 ```
+
+### SG_SES Utility
+Affichage de la liste des pages de diagnostique : 
+```
+sudo sg_ses -s /dev/sg23
+  DELL      MD1200            1.01
+Supported diagnostic pages:
+  Supported Diagnostic Pages [sdp] [0x0]
+  Configuration (SES) [cf] [0x1]
+  Enclosure Status/Control (SES) [ec,es] [0x2]
+  String In/Out (SES) [str] [0x4]
+  Threshold In/Out (SES) [th] [0x5]
+  Additional Element Status (SES-2) [aes] [0xa]
+  <unknown> [0x80]
+```
+Interrogation de la page Enclosure Status/Control (SES) [ec,es] [**0x2**]
+```
+# Affichage de la vitesse des ventilos
+sudo sg_ses -p 0x2 /dev/sg23 | grep speed
+```
