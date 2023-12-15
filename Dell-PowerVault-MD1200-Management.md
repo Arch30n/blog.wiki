@@ -49,3 +49,19 @@ shutdown <why>
 5 - Turn off Supply 2
 6 - Turn off Both Supplies
 ```
+
+### Update Firmware via SAS utils
+```apt-get install lsscsi sg3-utils```
+
+Get the enclosure address
+```
+root@r620tester:~# lsscsi -g
+[1:0:2:0]    enclosu DELL     MD1200           1.06  -          /dev/sg0
+[1:0:3:0]    disk    ATA      Samsung SSD 860  3B6Q  /dev/sda   /dev/sg1
+[6:0:0:0]    disk    ATA      KINGSTON SV300S3 BBF0  /dev/sdb   /dev/sg2
+```
+
+Use that address
+```
+sg_write_buffer -b 4k -m dmc_offs_save -I MD12_106.bin /dev/sg0
+```
