@@ -37,3 +37,13 @@ Interrogation de la page Enclosure Status/Control (SES) [ec,es] [**0x2**]
 # Affichage de la vitesse des ventilos
 sudo sg_ses -p 0x2 /dev/sg23 | grep speed
 ```
+
+
+shutdown <why>
+0 - SELFSHUTDOWN_OT_POLLED
+1 - SELFSHUTDOWN_OT_INTERRUPT
+2 - HOSTREQUESTSHUTDOWN
+3 - HOSTABORTSHUTDOWN 
+4 - Turn off Supply 1
+5 - Turn off Supply 2
+6 - Turn off Both Supplies
