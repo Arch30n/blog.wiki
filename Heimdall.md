@@ -26,15 +26,15 @@ server {
     listen 443 ssl;
     http2 on;
 
-    ssl_certificate     /etc/letsencrypt/live/arch30n.ddns.net/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/arch30n.ddns.net/privkey.pem; # managed by Certbot
+    ssl_certificate     /etc/letsencrypt/live/mon.site.web/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/mon.site.web/privkey.pem; # managed by Certbot
 #    ssl_certificate     /etc/nginx/ssl/pveproxy-ssl.pem;
 #    ssl_certificate_key /etc/nginx/ssl/pveproxy-ssl.key;
 
 #    ssl_stapling on;
 #    ssl_stapling_verify on;
 
-#    server_name arch30n.ddns.net localhost;
+#    server_name mon.site.web localhost;
     server_name _;
 
     root /var/www/heimdall/public/;
