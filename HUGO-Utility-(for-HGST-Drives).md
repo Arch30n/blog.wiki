@@ -1,4 +1,4 @@
-### Install on Debian Bullseye
+### Install on Debian Bullseye / TrueNAS
 Enable apt and dpkg :
 ```
 sudo chmod 0755 /usr/bin/apt* /usr/bin/dpkg
