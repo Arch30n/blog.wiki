@@ -1,4 +1,18 @@
-LED SAS Drive : sdparm --set=RLM --save /dev/sdl
+# RLM = Ready Light Meaning.
+
+Use the below command for temporarily Flip the activity LED of the SAS drive.
+
+#sdparm --set=RLM /dev/sdX
+
+
+Use the below command for permenently Flip the activity LED of the SAS drive.
+
+#sdparm --set=RLM --save /dev/sdX
+
+
+Use the below command for clear the RLM.
+
+#sdparm --clear=RLM /dev/sdX
 
 Locate disk by LED
 sas2ircu list
