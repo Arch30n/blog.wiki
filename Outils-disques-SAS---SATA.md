@@ -25,12 +25,11 @@ and that should flash the "issue light"
 sas2ircu 0 locate 2:21 OFF
 to turn it back off
 
-
-Hugo Utiliy for HGST drives
-`https://www.truenas.com/community/resources/hugo.203/`
-
 # Format 512e to 4Kn :
 
 `sudo sg_format -e -v -F -t=1 --size=512 ou 4096 /dev/sdX`
 https://www.truenas.com/community/threads/troubleshooting-disk-format-warnings-in-truenas-scale.106051/page-9
+
+Hugo Utiliy for HGST drives
+`https://www.truenas.com/community/resources/hugo.203/`
 
