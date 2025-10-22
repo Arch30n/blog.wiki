@@ -25,7 +25,7 @@ and that should flash the "issue light"
 sas2ircu 0 locate 2:21 OFF
 to turn it back off
 
-# Format 512e to 4Kn :
+# Format 512 or 4K :
 
 `sudo sg_format -e -v -F -t=1 --size=512 ou 4096 /dev/sdX`
 https://www.truenas.com/community/threads/troubleshooting-disk-format-warnings-in-truenas-scale.106051/page-9
