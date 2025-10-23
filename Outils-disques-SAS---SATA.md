@@ -28,6 +28,8 @@ to turn it back off
 # Format 512 or 4K :
 
 `sudo sg_format -e -v -F -t=1 --size=512 ou 4096 /dev/sdX`
+Exemple : 
+`for i in {a..m} ; do echo "__ Disk : sdb$i __"; sudo sg_format -e -v --format --ffmt=1 --size=512 /dev/sdb$i; done`
 https://www.truenas.com/community/threads/troubleshooting-disk-format-warnings-in-truenas-scale.106051/page-9
 
 Hugo Utiliy for HGST drives
